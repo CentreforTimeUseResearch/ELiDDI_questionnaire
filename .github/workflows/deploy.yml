@@ -1,0 +1,76 @@
+# Deploys the questionnaire to GitHub Pages (served over HTTPS) whenever main
+# changes, after lint and the tests pass. Run it by hand to deploy for another
+# study without editing settings.js: give any of the three settings.
+name: Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'The ELiDDI backend address (https, no trailing slash). Blank keeps settings.js'
+        type: string
+        required: false
+        default: ''
+      experiment_id:
+        description: 'The study (experimentID). Blank keeps settings.js'
+        type: string
+        required: false
+        default: ''
+      diary_url:
+        description: 'The diary address. Blank keeps settings.js'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; do not cancel one that is running
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 25
+        uses: actions/setup-node@v4
+        with:
+          node-version: 25
+          cache: npm
+
+      - name: Install, lint and test
+        run: |
+          npm ci
+          npm run lint
+          npm test -- --run
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site
+        env:
+          BACKEND_URL: ${{ github.event.inputs.backend_url }}
+          EXPERIMENT_ID: ${{ github.event.inputs.experiment_id }}
+          DIARY_URL: ${{ github.event.inputs.diary_url }}
+        run: node scripts/build-site.js _site
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site/'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
