@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUMTIME | Participant questionnaire</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/questionnaire.css">
+</head>
+<body>
+<main class="container page-wrap py-4 py-md-5">
+  <!-- Questionnaire -->
+  <section id="survey" class="survey-card p-4 p-md-5">
+    <div class="questionnaire-brand">
+      <img src="img/mumtime-logo-transparent.png" alt="MUMTIME logo">
+      <div class="questionnaire-brand-name">MUMTIME</div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+      <span class="section-kicker">MUMTIME study</span>
+      <span class="step-label" id="stepText">Section 1 of 7</span>
+    </div>
+    <div class="progress mb-4" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+      <div class="progress-bar" id="progressBar" style="width:14.3%"></div>
+    </div>
+    <p class="required-note mb-4"><span class="text-danger">*</span> Required questions. You may choose “Prefer not to say” where this option is available.</p>
+
+    <form id="questionnaireForm" novalidate>
+      <!-- Section 1 -->
+      <div class="section-panel active" data-section="0">
+        <div class="section-kicker mb-2">Section 1</div>
+        <h2 class="h4 mb-3">About you</h2>
+
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">1</span><div class="flex-grow-1">
+            <label for="nationality" class="form-label fw-semibold">What is your nationality? <span class="text-danger">*</span></label>
+            <select id="nationality" name="nationality" class="form-select" required>
+              <option value="">Please select</option><option value="Cypriot">Cypriot</option><option value="Greek">Greek</option><option value="Other">Other – specify</option>
+            </select>
+            <input id="nationalityOther" name="nationality_other" class="form-control mt-2" placeholder="Please specify your nationality" hidden disabled>
+          </div></div>
+        </div>
+
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">2</span><div class="flex-grow-1">
+            <label for="age" class="form-label fw-semibold">How old are you? <span class="text-danger">*</span></label>
+            <div class="input-group" style="max-width:220px"><input type="number" min="18" max="110" id="age" name="age" class="form-control" required><span class="input-group-text">years</span></div>
+          </div></div>
+        </div>
+
+<div class="question-block">
+  <div class="d-flex gap-3">
+    <span class="question-number">3</span>
+    <div class="flex-grow-1">
+      <fieldset>
+        <legend class="form-label fw-semibold">How do you describe your gender? <span class="text-danger">*</span></legend>
+        <div class="vstack gap-2">
+          <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Woman" required> <span class="form-check-label">Woman</span></label>
+          <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Non-binary"> <span class="form-check-label">Non-binary</span></label>
+          <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Other"> <span class="form-check-label">Other (describe)</span></label>
+          <input class="form-control mt-1" name="gender_self" id="genderSelf" placeholder="Please describe">
+          <label class="form-check"><input class="form-check-input" type="radio" name="gender" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">4</span><div class="flex-grow-1">
+            <label for="education" class="form-label fw-semibold">What is the highest level of education you have completed? <span class="text-danger">*</span></label>
+            <select id="education" name="education" class="form-select" required>
+              <option value="">Please select</option><option>Primary education</option><option>Secondary education</option><option>Post-secondary / vocational education</option><option>Bachelor’s degree</option><option>Master’s degree</option><option>Doctoral degree</option><option>Other</option><option>Prefer not to say</option>
+            </select>
+            <input class="form-control mt-2" name="education_other" id="educationOther" placeholder="Please specify" hidden disabled>
+          </div></div>
+        </div>
+
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">5</span><div class="flex-grow-1">
+            <fieldset>
+              <legend class="form-label fw-semibold">Which of the following best describes your current employment situation? <span class="text-danger">*</span></legend>
+              <p class="hint">Select all that apply.</p>
+              <div class="vstack gap-2" id="employmentOptions">
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Employed full-time"> <span class="form-check-label">I am employed full-time.</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Employed part-time"> <span class="form-check-label">I am employed part-time.</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Self-employed"> <span class="form-check-label">I am self-employed.</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Parental / maternity leave"> <span class="form-check-label">I am currently on maternity / parental leave.</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Not currently in paid employment"> <span class="form-check-label">I am currently not in paid employment.</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Other"> <span class="form-check-label">Other.</span></label>
+                <input class="form-control mt-1" name="employment_other" id="employmentOther" placeholder="Please specify" hidden disabled>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="employment_status" value="Prefer not to say"> <span class="form-check-label">Prefer not to say.</span></label>
+              </div>
+            </fieldset>
+
+            <div id="selfEmploymentDetails" class="conditional-details mt-3" hidden>
+              <fieldset>
+                <legend class="form-label fw-semibold">Which of the following best describes your self-employment? <span class="text-danger">*</span></legend>
+                <p class="hint">Select all that apply.</p>
+                <div class="vstack gap-2">
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="self_employment_type" value="Business with employees" disabled> <span class="form-check-label">I own / run a business that employs other people.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="self_employment_type" value="Business without employees" disabled> <span class="form-check-label">I own / run a business without employees.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="self_employment_type" value="Freelancer / independent contractor" disabled> <span class="form-check-label">I work independently as a freelancer or contractor.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="self_employment_type" value="Other" disabled> <span class="form-check-label">Other.</span></label>
+                </div>
+                <input class="form-control mt-2" name="self_employment_other" id="selfEmploymentOther" placeholder="Please specify" hidden disabled>
+              </fieldset>
+            </div>
+
+            <div id="unemployedDetails" class="conditional-details mt-3" hidden>
+              <div class="mb-3">
+                <label for="unemployedDuration" class="form-label fw-semibold">1. How long have you been out of paid work? <span class="text-danger">*</span></label>
+                <select id="unemployedDuration" name="unemployed_duration" class="form-select" disabled><option value="">Please select</option><option>1–5 months</option><option>6–11 months</option><option>1 year to less than 2 years</option><option>2 years or more</option></select>
+              </div>
+              <div class="mb-3">
+                <fieldset><legend class="form-label fw-semibold">2. Have you ever had a paid job? <span class="text-danger">*</span></legend>
+                  <div class="vstack gap-2">
+                    <label class="form-check"><input class="form-check-input" type="radio" name="ever_worked" value="Yes" disabled> <span class="form-check-label">Yes</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="ever_worked" value="No" disabled> <span class="form-check-label">No</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="mb-3">
+                <fieldset><legend class="form-label fw-semibold">3. Would you like to get a paid job? <span class="text-danger">*</span></legend>
+                  <div class="vstack gap-2">
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="Yes" disabled> <span class="form-check-label">Yes</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="No" disabled> <span class="form-check-label">No</span></label>
+                    <label class="form-check"><input class="form-check-input" type="radio" name="wants_job" value="Not sure" disabled> <span class="form-check-label">Not sure</span></label>
+                  </div>
+                </fieldset>
+                <div id="jobBarrierWrap" class="mt-3" hidden>
+                  <label for="jobBarrier" class="form-label">What is the main reason you do not have a job at the moment? <span class="text-danger">*</span></label>
+                  <select id="jobBarrier" name="job_barrier" class="form-select" disabled>
+                    <option value="">Please select</option><option>I enjoy being a stay-at-home mother</option><option>Not enough time because of family or caring responsibilities</option><option>Limited availability of suitable childcare</option><option>The cost of childcare</option><option>Difficulty finding suitable or flexible work</option><option>Health or personal circumstances</option><option>Other reason</option>
+                  </select>
+                  <input id="jobBarrierOther" name="job_barrier_other" class="form-control mt-2" placeholder="Please describe the other reason" hidden disabled>
+                </div>
+              </div>
+            </div>
+            <div id="employmentIneligible" class="alert alert-warning mt-3" role="alert" hidden>Thank you for your interest. This study is intended for mothers who have previously had paid employment. If you have never had a paid job, you are not eligible to take part.</div>
+          </div></div>
+        </div>
+
+        <div class="question-block" id="q6WorkDetails">
+          <div class="d-flex gap-3"><span class="question-number">6</span><div class="flex-grow-1">
+            <fieldset>
+              <legend class="form-label fw-semibold">About how many hours do you usually work per week across all your paid jobs, including paid overtime? <span class="text-danger">*</span></legend>
+              <p class="hint">If you are currently on maternity / parental leave, please report your usual working hours before your leave.</p>
+              <div class="input-group" style="max-width:220px"><input type="number" min="0" max="168" id="workHours" name="work_hours" class="form-control" disabled><span class="input-group-text">hours</span></div>
+            </fieldset>
+            <div id="employmentSectorWrap" class="mt-3" hidden>
+              <fieldset>
+                <legend class="form-label fw-semibold">Which sector do you primarily work in? <span class="text-danger">*</span></legend>
+                <div class="vstack gap-2">
+                  <label class="form-check"><input class="form-check-input" type="radio" name="employment_sector" value="Public sector" disabled> <span class="form-check-label">Public sector</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="employment_sector" value="Private sector" disabled> <span class="form-check-label">Private sector</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="employment_sector" value="Non-profit / NGO sector" disabled> <span class="form-check-label">Non-profit / NGO sector</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="employment_sector" value="Other" disabled> <span class="form-check-label">Other</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="employment_sector" value="Prefer not to say" disabled> <span class="form-check-label">Prefer not to say</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="question-block" id="q7WorkArrangements">
+          <div class="d-flex gap-3"><span class="question-number">7</span><div class="flex-grow-1">
+            <fieldset id="workFlexibilityWrap">
+              <legend class="form-label fw-semibold">How much flexibility do you have in organising your working hours? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="I can decide when I start and finish work" disabled> <span class="form-check-label">I can decide when I start and finish work.</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="I can adjust my hours within certain limits" disabled> <span class="form-check-label">I can adjust my working hours within certain limits.</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="Mostly fixed, occasional changes" disabled> <span class="form-check-label">My working hours are mostly fixed, but I can occasionally change them.</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="Fixed and cannot change" disabled> <span class="form-check-label">My working hours are fixed and I cannot change them.</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="Vary from week to week" disabled> <span class="form-check-label">My working hours vary from week to week.</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_flexibility" value="Not sure" disabled> <span class="form-check-label">Not sure.</span></label>
+              </div>
+            </fieldset>
+
+            <div id="workInterruptionsWrap" class="mt-3">
+              <fieldset>
+                <legend class="form-label fw-semibold">Can you take time off or interrupt your work during the day to attend to family or personal responsibilities?</legend>
+                <div class="vstack gap-2">
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_interruptions" value="Yes, whenever necessary" disabled> <span class="form-check-label">Yes, whenever necessary.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_interruptions" value="Yes, with prior arrangement" disabled> <span class="form-check-label">Yes, but only with prior arrangement.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_interruptions" value="Occasionally, depending on workload" disabled> <span class="form-check-label">Occasionally, depending on my workload.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_interruptions" value="Rarely or never" disabled> <span class="form-check-label">No, rarely or never.</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="workFromHomeWrap" class="mt-3">
+              <fieldset>
+                <legend class="form-label fw-semibold">How often do you work from home?</legend>
+                <div class="vstack gap-2">
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Every working day" disabled> <span class="form-check-label">Every working day.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Most working days" disabled> <span class="form-check-label">Most working days.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Some working days" disabled> <span class="form-check-label">Some working days.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Occasionally" disabled> <span class="form-check-label">Occasionally.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Never" disabled> <span class="form-check-label">Never.</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="work_from_home" value="Work does not allow it" disabled> <span class="form-check-label">My work does not allow me to work from home.</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div></div>
+        </div>
+
+<div class="question-block" id="housingQuestion">
+  <div class="d-flex gap-3"><span class="question-number">8</span><div class="flex-grow-1">
+    <fieldset>
+      <legend class="form-label fw-semibold">What is your current housing situation?</legend>
+      <div class="vstack gap-2">
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Own" required> <span class="form-check-label">I own my house/flat</span></label>
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Rent"> <span class="form-check-label">I rent my house/flat</span></label>
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Relatives/friends"> <span class="form-check-label">I live with relatives or friends</span></label>
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Employer-provided"> <span class="form-check-label">My accommodation is provided by my employer</span></label>
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Other"> <span class="form-check-label">Other</span></label>
+        <input class="form-control mt-1" name="housing_other" id="housingOther" placeholder="Please specify">
+        <label class="form-check"><input class="form-check-input" type="radio" name="housing_status" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+      </div>
+    </fieldset>
+
+    <div id="housingMortgage" class="mt-3">
+      <fieldset>
+        <legend class="form-label fw-semibold">Do you currently have a mortgage on your home?</legend>
+        <div class="vstack gap-2">
+          <label class="form-check"><input class="form-check-input" type="radio" name="mortgage" value="Yes"> <span class="form-check-label">Yes</span></label>
+          <label class="form-check"><input class="form-check-input" type="radio" name="mortgage" value="No"> <span class="form-check-label">No</span></label>
+          <label class="form-check"><input class="form-check-input" type="radio" name="mortgage" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div></div>
+</div>
+
+      </div>
+
+      <!-- Section 2 -->
+      <div class="section-panel" data-section="1">
+        <div class="section-kicker mb-2">Section 2</div><h2 class="h4 mb-3">Your household and family</h2>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">9</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">Who currently lives in your household? <span class="text-danger">*</span></legend><p class="hint">Select all that apply.</p>
+              <div class="vstack gap-2" id="householdChecks">
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Partner / spouse"> <span class="form-check-label">Partner / spouse</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Child / children"> <span class="form-check-label">Child / children</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Parent(s)"> <span class="form-check-label">Parent(s)</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Other relatives"> <span class="form-check-label">Other relatives</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Other non-relatives"> <span class="form-check-label">Other people who are not relatives</span></label>
+                <label class="form-check"><input class="form-check-input" type="checkbox" name="household" value="Live alone"> <span class="form-check-label">I live alone</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">10</span><div class="flex-grow-1">
+            <label for="childrenCount" class="form-label fw-semibold">How many children do you have? <span class="text-danger">*</span></label>
+            <input type="number" min="0" max="30" id="childrenCount" name="children_count" class="form-control" style="max-width:180px" required>
+            <div id="childrenAgesWrap" class="mt-3" hidden>
+              <label class="form-label fw-semibold">What are their ages?</label>
+              <p class="hint">Please enter each child's age in years and months (e.g. 1 year and 2 months, or 0 years and 7 months).</p>
+              <div id="childrenAgeInputs" class="row g-3"></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">11</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">How would you describe your current family / household structure? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Married / living with a partner" required> <span class="form-check-label">Married / living with a partner</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Single-parent household"> <span class="form-check-label">Single-parent household</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Separated / divorced"> <span class="form-check-label">Separated / divorced</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Other"> <span class="form-check-label">Other</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="family_structure" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+              </div>
+              <input class="form-control mt-2" name="family_structure_other" id="familyStructureOther" placeholder="Please specify" disabled>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">12</span><div class="flex-grow-1">
+            <label for="city" class="form-label fw-semibold">In which city do you reside? <span class="text-danger">*</span></label>
+            <select id="city" name="city" class="form-select mb-3" required><option value="">Please select</option><option>Nicosia</option><option>Limassol</option><option>Larnaca</option><option>Paphos</option><option>Famagusta</option><option>Kyrenia</option><option>Other</option></select>
+            <label for="residentialArea" class="form-label fw-semibold">Is your neighbourhood mainly urban or rural? <span class="text-danger">*</span></label>
+            <select id="residentialArea" name="residential_area" class="form-select" required><option value="">Please select</option><option>Urban</option><option>Rural</option><option>Not sure</option></select>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="section-kicker mt-1">Health</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">Do you or any of your child(ren) have any chronic conditions or ongoing health issues?</legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, I do"> <span class="form-check-label">Yes, I do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, one or more of my children do"> <span class="form-check-label">Yes, one or more of my children do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Yes, both me and my child(ren) do"> <span class="form-check-label">Yes, both me and my child(ren) do</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="No"> <span class="form-check-label">No</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="chronic_conditions" value="Prefer not to say"> <span class="form-check-label">Prefer not to say</span></label>
+              </div>
+            </fieldset>
+            <div id="chronicDetailsWrap" class="mt-3" hidden><label for="chronicDetails" class="form-label">If you wish, please briefly describe the condition(s) or ongoing health issue(s).</label><textarea id="chronicDetails" name="chronic_details" class="form-control" rows="2" disabled></textarea></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="section-panel" data-section="2">
+        <div class="section-kicker mb-2">Section 3</div><h2 class="h4 mb-3">Everyday habits and routines</h2>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">13</span><div class="flex-grow-1">
+            <div class="form-label fw-semibold">On average, how many hours do you usually sleep per night? <span class="text-danger">*</span></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><label for="sleepWeekday" class="form-label">On a weekday</label><div class="input-group"><input type="number" min="0" max="24" step=".5" id="sleepWeekday" name="sleep_weekday" class="form-control" required><span class="input-group-text">hours</span></div></div>
+              <div class="col-sm-6"><label for="sleepWeekend" class="form-label">On a weekend day or public holiday</label><div class="input-group"><input type="number" min="0" max="24" step=".5" id="sleepWeekend" name="sleep_weekend" class="form-control" required><span class="input-group-text">hours</span></div></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">14</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">How often do you usually engage in physical activity or exercise? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="Every day" required> <span class="form-check-label">Every day</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="Several times a week"> <span class="form-check-label">Several times a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="About once a week"> <span class="form-check-label">About once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="Less than once a week"> <span class="form-check-label">Less than once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="exercise" value="Rarely / never"> <span class="form-check-label">Rarely / never</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">15</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">How often do you usually spend time socialising with friends or extended family? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="Daily" required> <span class="form-check-label">Daily</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="Several times a week"> <span class="form-check-label">Several times a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="About once a week"> <span class="form-check-label">About once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="Less than once a week"> <span class="form-check-label">Less than once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="socialising" value="Rarely / never"> <span class="form-check-label">Rarely / never</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">16</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">How often do you have time for activities that you personally enjoy or find relaxing? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="Every day" required> <span class="form-check-label">Every day</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="Several times a week"> <span class="form-check-label">Several times a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="About once a week"> <span class="form-check-label">About once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="Less than once a week"> <span class="form-check-label">Less than once a week</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="relaxing_time" value="Rarely / never"> <span class="form-check-label">Rarely / never</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="section-panel" data-section="3">
+        <div class="section-kicker mb-2">Section 4</div><h2 class="h4 mb-2">Your experiences of time</h2>
+        <p class="hint">How much do you agree or disagree with each statement? Please select one answer for every statement.</p>
+        <div id="timeScale"></div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="section-panel" data-section="4">
+        <div class="section-kicker mb-2">Section 5</div><h2 class="h4 mb-3">Wellbeing</h2>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">23</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">Overall, how satisfied are you with your life nowadays? <span class="text-danger">*</span></legend><p class="hint">Use a scale from 0 to 10, where 0 means not at all satisfied and 10 means completely satisfied.</p>
+              <div class="d-flex flex-wrap gap-2" id="lifeSatisfaction"></div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">24</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">During the past two weeks, how often have you felt stressed or overwhelmed by your everyday responsibilities? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Never" required> <span class="form-check-label">Never</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Rarely"> <span class="form-check-label">Rarely</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Sometimes"> <span class="form-check-label">Sometimes</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Often"> <span class="form-check-label">Often</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="stress" value="Very often"> <span class="form-check-label">Very often</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">25</span><div class="flex-grow-1">
+            <fieldset><legend class="form-label fw-semibold">Overall, how would you describe your current work–family balance? <span class="text-danger">*</span></legend>
+              <div class="vstack gap-2">
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Very poor" required> <span class="form-check-label">Very poor</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Poor"> <span class="form-check-label">Poor</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Neither poor nor good"> <span class="form-check-label">Neither poor nor good</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Good"> <span class="form-check-label">Good</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Very good"> <span class="form-check-label">Very good</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="work_family_balance" value="Not applicable"> <span class="form-check-label">Not applicable to my circumstances</span></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="section-panel" data-section="5">
+        <div class="section-kicker mb-2">Section 6</div><h2 class="h4 mb-2">Mental load and family responsibilities</h2>
+        <p class="hint">Thinking about your everyday family life, how often are you responsible for each of the following? Select one answer for each item.</p>
+        <div id="mentalLoadScale"></div>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="section-panel" data-section="6">
+        <div class="section-kicker mb-2">Section 7</div><h2 class="h4 mb-3">Care and household responsibilities</h2>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">32</span><div class="flex-grow-1">
+            <div class="form-label fw-semibold">During the last week, what care arrangements were in place for your children and for any adults who needed care or assistance? <span class="text-danger">*</span></div>
+            <p class="hint">Please include care provided by family members, friends and services, whether paid or unpaid. For each selected option, indicate whether this happened more than twice during the last week.</p>
+
+            <div class="matrix-row">
+              <div class="fw-semibold mb-2">A. Childcare</div>
+              <fieldset>
+                <legend class="form-label fw-semibold">32a. Who provided care for your child/children during the last week, apart from you and your partner? <span class="text-danger">*</span></legend>
+                <p class="hint">Select all that apply.</p>
+                <div id="childcareProviders">
+                  <div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="Another member of my household" data-care-option="childcare_household"> <span class="form-check-label">Another member of my household</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_household" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did this person provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_household_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_household_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="My parents or my partner's parents" data-care-option="childcare_grandparents"> <span class="form-check-label">My parents or my partner's parents</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_grandparents" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did these family members provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_grandparents_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_grandparents_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="Other family members" data-care-option="childcare_other_family"> <span class="form-check-label">Other family members</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_other_family" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did these family members provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_other_family_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_other_family_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="Friends or neighbours" data-care-option="childcare_friends"> <span class="form-check-label">Friends or neighbours</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_friends" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did these people provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_friends_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_friends_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="School, nursery, kindergarten or other childcare centre" data-care-option="childcare_centre"> <span class="form-check-label">School, nursery, kindergarten or other childcare centre</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_centre" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did this service provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_centre_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_centre_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="Childminder, babysitter, professional nanny or other paid childcare provider" data-care-option="childcare_paid_provider"> <span class="form-check-label">Childminder, babysitter, professional nanny or other paid childcare provider</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_paid_provider" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Did this person or service provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_paid_provider_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_paid_provider_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="Other" data-care-option="childcare_other"> <span class="form-check-label">Other (please specify)</span></label>
+                    <div class="care-followup mt-2" data-care-followup="childcare_other" hidden>
+                      <input type="text" class="form-control form-control-sm mb-2 care-other-text" name="childcare_provider_other" placeholder="Please specify" aria-label="Please specify Other (please specify)" disabled required>
+                      <div class="small fw-semibold mb-2">Did this person or service provide childcare more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_other_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="childcare_other_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="childcare_provider" value="No one else – care was provided only by me and/or my partner" id="childcareNoOtherProvider"> <span class="form-check-label">No one else – care was provided only by me and/or my partner</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="matrix-row">
+              <div class="fw-semibold mb-2">B. Care for adults aged 18 and over</div>
+              <fieldset>
+                <legend class="form-label fw-semibold">32b. During the last week, were you involved in providing, organising or arranging care or assistance for an adult aged 18 or over? <span class="text-danger">*</span></legend>
+                <div class="d-flex gap-3 flex-wrap">
+                  <label class="form-check"><input class="form-check-input" type="radio" name="adultcare_involved" value="Yes" required> <span class="form-check-label">Yes</span></label>
+                  <label class="form-check"><input class="form-check-input" type="radio" name="adultcare_involved" value="No"> <span class="form-check-label">No</span></label>
+                </div>
+              </fieldset>
+              <div id="adultCareFollowUps" class="conditional-details mt-3" hidden>
+                <fieldset class="mb-3">
+                  <legend class="form-label fw-semibold">32c. Who were the adults you provided, organised or arranged care or assistance for? <span class="text-danger">*</span></legend>
+                  <p class="hint">Select all that apply.</p>
+                  <div id="adultCareRecipients">
+                    <div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My mother" data-care-option="adult_recipient_mother"> <span class="form-check-label">My mother</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_mother" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_mother_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_mother_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My father" data-care-option="adult_recipient_father"> <span class="form-check-label">My father</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_father" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_father_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_father_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My partner's mother" data-care-option="adult_recipient_partner_mother"> <span class="form-check-label">My partner's mother</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_partner_mother" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_mother_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_mother_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My partner's father" data-care-option="adult_recipient_partner_father"> <span class="form-check-label">My partner's father</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_partner_father" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_father_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_father_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My partner/spouse" data-care-option="adult_recipient_partner"> <span class="form-check-label">My partner/spouse</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_partner" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_partner_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="My adult son or daughter" data-care-option="adult_recipient_adult_child"> <span class="form-check-label">My adult son or daughter</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_adult_child" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_adult_child_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_adult_child_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="Another relative" data-care-option="adult_recipient_relative"> <span class="form-check-label">Another relative</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_relative" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_relative_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_relative_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="A friend or neighbour" data-care-option="adult_recipient_friend"> <span class="form-check-label">A friend or neighbour</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_friend" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_friend_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_friend_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_recipient" value="Another person" data-care-option="adult_recipient_other"> <span class="form-check-label">Another person (please specify)</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_recipient_other" hidden>
+                      <input type="text" class="form-control form-control-sm mb-2 care-other-text" name="adultcare_recipient_other" placeholder="Please specify" aria-label="Please specify Another person (please specify)" disabled required>
+                      <div class="small fw-semibold mb-2">Were you involved in providing, organising or arranging care for this person more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_other_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_recipient_other_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend class="form-label fw-semibold">32d. Who provided care or assistance to these adults during the last week? <span class="text-danger">*</span></legend>
+                  <p class="hint">Select all that apply.</p>
+                  <div id="adultCareProviders">
+                    <div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="I did (the participant)" data-care-option="adult_provider_participant"> <span class="form-check-label">I did (the participant)</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_participant" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_participant_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_participant_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="My partner/spouse" data-care-option="adult_provider_partner"> <span class="form-check-label">My partner/spouse</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_partner" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_partner_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_partner_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Another member of my household" data-care-option="adult_provider_household"> <span class="form-check-label">Another member of my household</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_household" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_household_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_household_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Other family members" data-care-option="adult_provider_family"> <span class="form-check-label">Other family members</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_family" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_family_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_family_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Friends or neighbours" data-care-option="adult_provider_friends"> <span class="form-check-label">Friends or neighbours</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_friends" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_friends_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_friends_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A paid carer who visits the person's home" data-care-option="adult_provider_visiting_carer"> <span class="form-check-label">A paid carer who visits the person's home</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_visiting_carer" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_visiting_carer_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_visiting_carer_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A live-in paid carer" data-care-option="adult_provider_livein"> <span class="form-check-label">A live-in paid carer</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_livein" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_livein_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_livein_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A private home-care agency or professional care service" data-care-option="adult_provider_agency"> <span class="form-check-label">A private home-care agency or professional care service</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_agency" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_agency_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_agency_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="A residential care home or nursing home" data-care-option="adult_provider_residential"> <span class="form-check-label">A residential care home or nursing home</span></label></div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Public or community care services" data-care-option="adult_provider_public"> <span class="form-check-label">Public or community care services</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_public" hidden>
+                      
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_public_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_public_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+<div class="care-option">
+                    <label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="adultcare_provider" value="Other" data-care-option="adult_provider_other"> <span class="form-check-label">Other (please specify)</span></label>
+                    <div class="care-followup mt-2" data-care-followup="adult_provider_other" hidden>
+                      <input type="text" class="form-control form-control-sm mb-2 care-other-text" name="adultcare_provider_other" placeholder="Please specify" aria-label="Please specify Other (please specify)" disabled required>
+                      <div class="small fw-semibold mb-2">Was care or assistance provided by this person or service more than twice during the last week?</div>
+                      <div class="d-flex gap-3">
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_other_more_than_twice" value="Yes" disabled required> <span class="form-check-label">Yes</span></label>
+                        <label class="form-check"><input class="form-check-input" type="radio" name="adult_provider_other_more_than_twice" value="No" disabled required> <span class="form-check-label">No</span></label>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>          </div></div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">33</span><div class="flex-grow-1">
+            <fieldset>
+              <legend class="form-label fw-semibold">Children's responsibilities <span class="text-danger">*</span></legend>
+              <p class="hint">For each activity, please select the person or service who is mainly responsible for it. Choose one answer for each activity.</p>
+              <div class="table-responsive">
+              <table class="table table-bordered responsibility-table">
+                <thead class="table-light"><tr><th scope="col">Activity</th><th scope="col">Me</th><th scope="col">My partner</th><th scope="col">Other family member</th><th scope="col">Paid services</th><th scope="col">N/A</th></tr></thead>
+                <tbody><tr><th scope="row" class="fw-normal">Booking and arranging children's medical appointments</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Booking and arranging children's medical appointments"><input type="radio" class="form-check-input" name="responsibility_child_medical_appointments" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Arranging playdates and children's social activities</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Arranging playdates and children's social activities"><input type="radio" class="form-check-input" name="responsibility_child_playdates" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying children's clothes, shoes and updating their wardrobe</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying children's clothes, shoes and updating their wardrobe"><input type="radio" class="form-check-input" name="responsibility_child_clothing" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying gifts for one's own children or other children's birthdays and occasions</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying gifts for one's own children or other children's birthdays and occasions"><input type="radio" class="form-check-input" name="responsibility_child_gifts" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Organising children's extracurricular activities (e.g. sports, music, lessons)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Organising children's extracurricular activities (e.g. sports, music, lessons)"><input type="radio" class="form-check-input" name="responsibility_child_extracurricular" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Managing communication with children's school/nursery (e.g. teachers, meetings, school activities)"><input type="radio" class="form-check-input" name="responsibility_child_school_communication" value="N/A" aria-label="N/A" ></label></td></tr></tbody>
+              </table>
+            </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="question-block">
+          <div class="d-flex gap-3"><span class="question-number">34</span><div class="flex-grow-1">
+            <fieldset>
+              <legend class="form-label fw-semibold">Household-related responsibilities (including pets) <span class="text-danger">*</span></legend>
+              <p class="hint">For each activity, please select the person or service who is mainly responsible for it. Choose one answer for each activity.</p>
+              <div class="table-responsive">
+              <table class="table table-bordered responsibility-table">
+                <thead class="table-light"><tr><th scope="col">Activity</th><th scope="col">Me</th><th scope="col">My partner</th><th scope="col">Other family member</th><th scope="col">Paid services</th><th scope="col">N/A</th></tr></thead>
+                <tbody><tr><th scope="row" class="fw-normal">Planning meals and organising weekly food shopping</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Planning meals and organising weekly food shopping"><input type="radio" class="form-check-input" name="responsibility_household_meal_planning" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Planning meals and organising weekly food shopping"><input type="radio" class="form-check-input" name="responsibility_household_meal_planning" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Planning meals and organising weekly food shopping"><input type="radio" class="form-check-input" name="responsibility_household_meal_planning" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Planning meals and organising weekly food shopping"><input type="radio" class="form-check-input" name="responsibility_household_meal_planning" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Planning meals and organising weekly food shopping"><input type="radio" class="form-check-input" name="responsibility_household_meal_planning" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Buying household groceries and other essential supplies</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Buying household groceries and other essential supplies"><input type="radio" class="form-check-input" name="responsibility_household_groceries" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Buying household groceries and other essential supplies"><input type="radio" class="form-check-input" name="responsibility_household_groceries" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Buying household groceries and other essential supplies"><input type="radio" class="form-check-input" name="responsibility_household_groceries" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Buying household groceries and other essential supplies"><input type="radio" class="form-check-input" name="responsibility_household_groceries" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Buying household groceries and other essential supplies"><input type="radio" class="form-check-input" name="responsibility_household_groceries" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Organising and coordinating household cleaning and laundry</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Organising and coordinating household cleaning and laundry"><input type="radio" class="form-check-input" name="responsibility_household_cleaning_laundry" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Organising and coordinating household cleaning and laundry"><input type="radio" class="form-check-input" name="responsibility_household_cleaning_laundry" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Organising and coordinating household cleaning and laundry"><input type="radio" class="form-check-input" name="responsibility_household_cleaning_laundry" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Organising and coordinating household cleaning and laundry"><input type="radio" class="form-check-input" name="responsibility_household_cleaning_laundry" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Organising and coordinating household cleaning and laundry"><input type="radio" class="form-check-input" name="responsibility_household_cleaning_laundry" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Managing household bills, payments and administrative tasks</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Managing household bills, payments and administrative tasks"><input type="radio" class="form-check-input" name="responsibility_household_bills" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Managing household bills, payments and administrative tasks"><input type="radio" class="form-check-input" name="responsibility_household_bills" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Managing household bills, payments and administrative tasks"><input type="radio" class="form-check-input" name="responsibility_household_bills" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Managing household bills, payments and administrative tasks"><input type="radio" class="form-check-input" name="responsibility_household_bills" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Managing household bills, payments and administrative tasks"><input type="radio" class="form-check-input" name="responsibility_household_bills" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Arranging household maintenance and repairs (e.g. plumbers, electricians)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Arranging household maintenance and repairs (e.g. plumbers, electricians)"><input type="radio" class="form-check-input" name="responsibility_household_maintenance" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Arranging household maintenance and repairs (e.g. plumbers, electricians)"><input type="radio" class="form-check-input" name="responsibility_household_maintenance" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Arranging household maintenance and repairs (e.g. plumbers, electricians)"><input type="radio" class="form-check-input" name="responsibility_household_maintenance" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Arranging household maintenance and repairs (e.g. plumbers, electricians)"><input type="radio" class="form-check-input" name="responsibility_household_maintenance" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Arranging household maintenance and repairs (e.g. plumbers, electricians)"><input type="radio" class="form-check-input" name="responsibility_household_maintenance" value="N/A" aria-label="N/A" ></label></td></tr><tr><th scope="row" class="fw-normal">Organising pet care (e.g. vet appointments, food, grooming and daily care)</th><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Me is mainly responsible for Organising pet care (e.g. vet appointments, food, grooming and daily care)"><input type="radio" class="form-check-input" name="responsibility_household_pet_care" value="Me" aria-label="Me" required></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="My partner is mainly responsible for Organising pet care (e.g. vet appointments, food, grooming and daily care)"><input type="radio" class="form-check-input" name="responsibility_household_pet_care" value="My partner" aria-label="My partner" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Other family member is mainly responsible for Organising pet care (e.g. vet appointments, food, grooming and daily care)"><input type="radio" class="form-check-input" name="responsibility_household_pet_care" value="Other family member" aria-label="Other family member" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="Paid services is mainly responsible for Organising pet care (e.g. vet appointments, food, grooming and daily care)"><input type="radio" class="form-check-input" name="responsibility_household_pet_care" value="Paid services" aria-label="Paid services" ></label></td><td><label class="d-inline-flex justify-content-center align-items-center w-100" aria-label="N/A is mainly responsible for Organising pet care (e.g. vet appointments, food, grooming and daily care)"><input type="radio" class="form-check-input" name="responsibility_household_pet_care" value="N/A" aria-label="N/A" ></label></td></tr></tbody>
+              </table>
+            </div>
+            </fieldset>
+          </div></div>
+        </div>
+        <div class="alert alert-light border mt-4 mb-0"><strong>Thank you.</strong> You have reached the end of the questionnaire. Please review your answers before submitting.</div>
+      </div>
+
+      </div>
+      <div id="formError" class="alert alert-danger mt-4" role="alert" hidden>Please answer the required question(s) in this section before continuing. Check the highlighted fields.</div>
+      <div class="d-flex justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
+        <button type="button" class="btn btn-outline-mumtime" id="backBtn" disabled>Back</button>
+        <button type="button" class="btn btn-mumtime" id="nextBtn">Continue</button>
+        <button type="submit" class="btn btn-mumtime" id="submitBtn" hidden>Submit questionnaire</button>
+      </div>
+    </form>
+    <div id="submitMessage" class="alert alert-success mt-4" role="status" hidden>
+      <h2 class="h5">Questionnaire completed</h2>
+      <p class="mb-3">Thank you for completing the MUMTIME questionnaire.</p>
+      <a href="#" id="diaryLink" class="btn btn-mumtime">Continue to Time Diary</a>
+    </div>
+  </section>
+</main>
+
+<div class="institutional-logos-bottom" aria-label="Project institutions and funder">
+  <img src="img/UCY-eng-logo.png" alt="University of Cyprus">
+  <img src="img/EU-logo.png" alt="European Union">
+</div>
+<footer class="site-footer py-3 mt-2">
+  <div class="container text-center">
+    <p class="small text-secondary mb-0">Funded under: Marie Skłodowska-Curie Actions (MSCA) | Project: MUMTIME | Grant agreement ID: 101271573</p>
+  </div>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

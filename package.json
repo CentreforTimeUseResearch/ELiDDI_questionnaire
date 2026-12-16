@@ -1,0 +1,30 @@
+{
+  "name": "eliddi-questionnaire",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The questionnaire of the MUMTIME study: a static page that shares the ELiDDI backend and login with the diary (ELiDDI ADR 0012).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CentreforTimeUseResearch/ELiDDI_questionnaire.git"
+  },
+  "scripts": {
+    "test": "vitest",
+    "lint": "eslint src test",
+    "format": "prettier --write src test",
+    "format:check": "prettier --check src test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "vitest": "^4.1.12"
+  }
+}
