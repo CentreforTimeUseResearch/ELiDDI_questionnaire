@@ -2,13 +2,18 @@
 // started the way a browser starts it.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { start } from '../src/main.js';
+import { start } from '../src/page.js';
 
 const html = readFileSync(join(import.meta.dirname, '..', 'index.html'), 'utf8');
 const body = html.match(/<body>([\s\S]*)<\/body>/)[1].replace(/<script[\s\S]*?<\/script>/g, '');
 
-export function loadPage(hooks) {
+// the page's markup in the document, not started
+export function mountPage() {
   document.body.innerHTML = body;
+}
+
+export function loadPage(hooks) {
+  mountPage();
   return start(document, hooks);
 }
 
