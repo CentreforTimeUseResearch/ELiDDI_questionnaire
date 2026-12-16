@@ -5,7 +5,7 @@ export default {
   backendUrl: 'http://localhost:5000',
   // the study: must match the diary's general.experimentID and the study the
   // Respondents are registered for
-  experimentID: 'mumtime',
+  experimentID: 'eR8ENvJPgQth',
   // the diary, where "Continue to Time Diary" goes (same tab)
-  diaryUrl: 'http://localhost:5173/',
+  diaryUrl: 'https://centrefortimeuseresearch.github.io/ELiDDI/',
 };
