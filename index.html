@@ -10,8 +10,22 @@
 </head>
 <body>
 <main class="container page-wrap py-4 py-md-5">
+  <!-- What is shown instead of the questionnaire: loading, no login, finished, and so on (src/app.js) -->
+  <section id="gatePanel" class="survey-card p-4 p-md-5" aria-live="polite">
+    <div class="questionnaire-brand">
+      <img src="img/mumtime-logo-transparent.png" alt="MUMTIME logo">
+      <div class="questionnaire-brand-name">MUMTIME</div>
+    </div>
+    <h1 class="h2 mb-3" id="gateTitle">Loading your questionnaire</h1>
+    <p class="mb-3" id="gateText">Please wait.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-mumtime" id="gateRetry" hidden>Try again</button>
+      <a href="#" class="btn btn-mumtime" id="gateDiaryLink" hidden>Go to your diary</a>
+    </div>
+  </section>
+
   <!-- Questionnaire -->
-  <section id="survey" class="survey-card p-4 p-md-5">
+  <section id="survey" class="survey-card p-4 p-md-5" hidden>
     <div class="questionnaire-brand">
       <img src="img/mumtime-logo-transparent.png" alt="MUMTIME logo">
       <div class="questionnaire-brand-name">MUMTIME</div>
@@ -24,6 +38,11 @@
       <div class="progress-bar" id="progressBar" style="width:14.3%"></div>
     </div>
     <p class="required-note mb-4"><span class="text-danger">*</span> Required questions. You may choose “Prefer not to say” where this option is available.</p>
+
+    <div id="notice" class="alert alert-warning d-flex flex-wrap align-items-center gap-2" role="alert" hidden>
+      <span id="noticeText"></span>
+      <button type="button" class="btn btn-sm btn-outline-mumtime" id="noticeRetry">Try again</button>
+    </div>
 
     <form id="questionnaireForm" novalidate>
       <!-- Section 1 -->
@@ -780,11 +799,6 @@
         <button type="submit" class="btn btn-mumtime" id="submitBtn" hidden>Submit questionnaire</button>
       </div>
     </form>
-    <div id="submitMessage" class="alert alert-success mt-4" role="status" hidden>
-      <h2 class="h5">Questionnaire completed</h2>
-      <p class="mb-3">Thank you for completing the MUMTIME questionnaire.</p>
-      <a href="#" id="diaryLink" class="btn btn-mumtime">Continue to Time Diary</a>
-    </div>
   </section>
 </main>
 

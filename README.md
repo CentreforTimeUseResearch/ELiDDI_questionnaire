@@ -9,20 +9,49 @@ The diary is the only entry point: it checks how far a Respondent has got and, w
 is not finished, sends them here with their login token in the address. The page is in English only
 for now.
 
-## State of the work
+## How it works
 
-- Done: the page itself, ported from the working prototype (7 sections, about 100 fields): every
-  question, option, follow-up and required rule, with the prototype's wording and order.
-- Not yet: reading the login token, saving drafts and submitting to the backend, and resuming
-  (issue #2). Until then **Submit questionnaire** only shows the thank-you message, and the
-  **Continue to Time Diary** link goes nowhere.
+1. The diary sends the Respondent here with the login token in the address, after the `#`:
+   `<questionnaire url>#token=<login token>`. The page takes the token out at once, removes the whole
+   fragment from the address bar and history (`history.replaceState`) and keeps the token in this tab's
+   session storage so a reload works. With no token it asks the Respondent to open the questionnaire
+   from the diary.
+2. It asks the backend where they are (`GET /questionnaire/<experimentID>`): not started, in progress
+   (it resumes at the saved section with the answers filled in), submitted (a thank-you and the way
+   back to the diary) or ineligible (a thank-you, nothing more).
+3. At each **Continue** it saves a draft (`PUT`, the section reached and every answer so far). The
+   "never had a paid job" screen-out saves what was answered with the state `ineligible`.
+4. **Submit questionnaire** sends the final answers (`POST .../submit`), then shows
+   **Continue to Time Diary**, which goes to the diary in the same tab.
+
+Failures never lose answers. A save or submit that cannot reach the backend shows a message above the
+form with **Try again**, and the answers stay on the page. Loading that cannot reach the backend keeps
+the form closed, with **Try again**. A login that has ended (`401`) asks the Respondent to log in again
+from the diary. A questionnaire that was submitted elsewhere (`409`) shows the finished page.
+
+## Settings
+
+`settings.js` is the one file to change for a deployment:
+
+| Setting        | Meaning                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `backendUrl`   | The ELiDDI backend, no trailing slash. It must list this page's origin in `ELIDDI_CORS_ORIGINS`. |
+| `experimentID` | The study. Must match the diary's `general.experimentID` and the Respondents' registered study.  |
+| `diaryUrl`     | The diary, where **Continue to Time Diary** goes.                                                |
+
+The diary's `general.questionnaire.url` must be this page's address.
 
 ## Files
 
 | Path                 | What                                                                                                                                                                    |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`         | The page: all seven sections in one form, shown one at a time.                                                                                                          |
-| `src/main.js`        | Starts the page: scales, conditional questions, navigation.                                                                                                             |
+| `src/main.js`        | Starts the app with the settings.                                                                                                                                       |
+| `src/app.js`         | Takes the token, loads, resumes, saves drafts, submits and shows the failures.                                                                                          |
+| `src/api.js`         | The three backend calls. None throws.                                                                                                                                   |
+| `src/token.js`       | Takes the token from the address and keeps it for the tab.                                                                                                              |
+| `src/page.js`        | Builds the form: scales, conditional questions, navigation.                                                                                                             |
+| `settings.js`        | The backend, study and diary addresses.                                                                                                                                 |
 | `src/scales.js`      | The two rating scales and the 0 to 10 life-satisfaction row, which are generated.                                                                                       |
 | `src/conditional.js` | What shows, hides, clears or excludes what (employment, care providers, children's ages, chronic conditions, other-text fields, exclusive options).                     |
 | `src/navigation.js`  | Section by section navigation, validation of the section being left, the screen-out, submit. Saving and submitting are hooks (`onContinue`, `onScreenOut`, `onSubmit`). |

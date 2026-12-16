@@ -196,22 +196,10 @@ describe('submitting', () => {
     expect(answers).not.toHaveProperty('ever_worked');
   });
 
-  it('shows the thank-you, locks the form and offers the diary link', () => {
-    reachLastSection();
-    answerSection(6);
-    $('submitBtn').click();
-    expect($('submitMessage').hidden).toBe(false);
-    expect($('diaryLink').textContent).toBe('Continue to Time Diary');
-    expect(
-      [...$('questionnaireForm').querySelectorAll('input, select, button')].every((c) => c.disabled)
-    ).toBe(true);
-  });
-
   it('does not submit while the last section has a missing answer', () => {
     reachLastSection();
     $('submitBtn').click();
     expect(hooks.onSubmit).not.toHaveBeenCalled();
-    expect($('submitMessage').hidden).toBe(true);
   });
 
   it('needs at least one answer to who lives in the household', () => {
@@ -228,9 +216,9 @@ describe('submitting', () => {
 });
 
 describe('the page when it starts', () => {
-  it('has no participant-ID gate and shows the first section', () => {
+  it('has no participant-ID gate and starts on the first section', () => {
     expect($('idGate')).toBeNull();
-    expect($('survey').hidden).toBe(false);
+    expect($('survey')).not.toBeNull();
     expect(field('age')).not.toBeNull();
   });
 });
