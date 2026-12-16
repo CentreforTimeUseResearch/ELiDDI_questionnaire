@@ -41,23 +41,56 @@ from the diary. A questionnaire that was submitted elsewhere (`409`) shows the f
 
 The diary's `general.questionnaire.url` must be this page's address.
 
+## Deploying
+
+The site is deployed to GitHub Pages, over HTTPS, by `.github/workflows/deploy.yml`: on every push to
+`main` it installs, lints and tests, then publishes only what the page needs (`scripts/build-site.js`
+copies `index.html`, `settings.js`, `src/`, `css/`, `img/` and `vendor/`, not the tests or tooling).
+
+**One-off setup** (needs the repository's admin rights): Settings, Pages, Source: **GitHub Actions**.
+The address is then `https://<organisation>.github.io/ELiDDI_questionnaire/`.
+
+**Wiring it to a diary and backend** (three settings that must agree):
+
+1. This page's `settings.js`: `backendUrl`, `experimentID`, `diaryUrl` (below).
+2. The diary's config: `general.questionnaire.url` is this page's address, and `general.experimentID`
+   is the same study.
+3. The backend's `ELIDDI_CORS_ORIGINS` lists this page's **origin** (scheme and host, no path), for
+   example `https://<organisation>.github.io`, as well as the diary's.
+
+### Changing the settings for another study
+
+Either edit `settings.js` and push to `main`, or run the workflow by hand (Actions, **Deploy to
+Pages**, Run workflow) and fill in `backend_url`, `experiment_id` and `diary_url`: the deployed copy
+gets them and the repository is left alone. Addresses must be `https` (`http` only for `localhost`),
+with no query, fragment or login, and the study may use letters, digits, `-` and `_`.
+
+To try a deployment locally:
+
+```bash
+BACKEND_URL=http://localhost:5000 EXPERIMENT_ID=mystudy DIARY_URL=http://localhost:5173/   node scripts/build-site.js _site
+cd _site && python -m http.server 8080
+```
+
 ## Files
 
-| Path                 | What                                                                                                                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`         | The page: all seven sections in one form, shown one at a time.                                                                                                          |
-| `src/main.js`        | Starts the app with the settings.                                                                                                                                       |
-| `src/app.js`         | Takes the token, loads, resumes, saves drafts, submits and shows the failures.                                                                                          |
-| `src/api.js`         | The three backend calls. None throws.                                                                                                                                   |
-| `src/token.js`       | Takes the token from the address and keeps it for the tab.                                                                                                              |
-| `src/page.js`        | Builds the form: scales, conditional questions, navigation.                                                                                                             |
-| `settings.js`        | The backend, study and diary addresses.                                                                                                                                 |
-| `src/scales.js`      | The two rating scales and the 0 to 10 life-satisfaction row, which are generated.                                                                                       |
-| `src/conditional.js` | What shows, hides, clears or excludes what (employment, care providers, children's ages, chronic conditions, other-text fields, exclusive options).                     |
-| `src/navigation.js`  | Section by section navigation, validation of the section being left, the screen-out, submit. Saving and submitting are hooks (`onContinue`, `onScreenOut`, `onSubmit`). |
-| `src/answers.js`     | All the answers as one object, keyed by the prototype's field names.                                                                                                    |
-| `css/`, `img/`       | The prototype's stylesheets and logos. `vendor/bootstrap/` is Bootstrap 5.3.3 (see its README).                                                                         |
-| `test/`              | Tests (Vitest and jsdom) that run against the real `index.html`.                                                                                                        |
+| Path                           | What                                                                                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                   | The page: all seven sections in one form, shown one at a time.                                                                                                          |
+| `src/main.js`                  | Starts the app with the settings.                                                                                                                                       |
+| `src/app.js`                   | Takes the token, loads, resumes, saves drafts, submits and shows the failures.                                                                                          |
+| `src/api.js`                   | The three backend calls. None throws.                                                                                                                                   |
+| `src/token.js`                 | Takes the token from the address and keeps it for the tab.                                                                                                              |
+| `src/page.js`                  | Builds the form: scales, conditional questions, navigation.                                                                                                             |
+| `scripts/build-site.js`        | Builds the folder that is deployed, with optional settings overrides.                                                                                                   |
+| `.github/workflows/deploy.yml` | Lint, test and deploy to GitHub Pages.                                                                                                                                  |
+| `settings.js`                  | The backend, study and diary addresses.                                                                                                                                 |
+| `src/scales.js`                | The two rating scales and the 0 to 10 life-satisfaction row, which are generated.                                                                                       |
+| `src/conditional.js`           | What shows, hides, clears or excludes what (employment, care providers, children's ages, chronic conditions, other-text fields, exclusive options).                     |
+| `src/navigation.js`            | Section by section navigation, validation of the section being left, the screen-out, submit. Saving and submitting are hooks (`onContinue`, `onScreenOut`, `onSubmit`). |
+| `src/answers.js`               | All the answers as one object, keyed by the prototype's field names.                                                                                                    |
+| `css/`, `img/`                 | The prototype's stylesheets and logos. `vendor/bootstrap/` is Bootstrap 5.3.3 (see its README).                                                                         |
+| `test/`                        | Tests (Vitest and jsdom) that run against the real `index.html`.                                                                                                        |
 
 ## Answers
 
