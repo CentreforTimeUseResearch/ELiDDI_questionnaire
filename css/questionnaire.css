@@ -163,3 +163,8 @@
 #housingQuestion:has(input[name="housing_status"][value="Other"]:checked) #housingOther {
   display: block;
 }
+
+/* Bootstrap's d-flex is display:flex !important, which beats the hidden attribute */
+#notice[hidden] {
+  display: none !important;
+}
